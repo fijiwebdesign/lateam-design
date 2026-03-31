@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LA Team Design — Creative for the Silicon Beach Scene</title>
+<meta name="description" content="LA Team is a design studio rooted in LA's creative culture. Web, graphic, font, and print design for the Silicon Beach scene.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================
+   RESET & BASE
+   ========================================= */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --sand: #f5f0e8;
+  --soft-black: #1a1a1a;
+  --coral: #ff6b4a;
+  --blue: #0ea5e9;
+  --warm-white: #faf7f2;
+  --warm-mid: #e8e0d4;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--soft-black);
+  background: var(--sand);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button, input, textarea { font-family: inherit; }
+
+/* =========================================
+   NAV
+   ========================================= */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1.25rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.4s, backdrop-filter 0.4s;
+}
+
+.nav.scrolled {
+  background: rgba(245, 240, 232, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.nav-logo span { color: var(--coral); }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.nav-links a {
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--coral);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover::after { width: 100%; }
+.nav-links a:hover { color: var(--coral); }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--soft-black);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.nav-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.active span:nth-child(2) { opacity: 0; }
+.nav-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile nav */
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 75%;
+    max-width: 320px;
+    height: 100vh;
+    background: var(--sand);
+    flex-direction: column;
+    padding: 6rem 2.5rem;
+    gap: 2rem;
+    font-size: 1.25rem;
+    transition: right 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+  }
+
+  .nav-links.open { right: 0; }
+
+  .nav-toggle { display: flex; z-index: 1001; }
+}
+
+/* =========================================
+   HERO
+   ========================================= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    160deg,
+    #f5f0e8 0%,
+    #fde8d8 25%,
+    #fcd4c0 45%,
+    #f8b89a 65%,
+    #ff6b4a 100%
+  );
+}
+
+/* Animated gradient orbs */
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: float 12s ease-in-out infinite;
+}
+
+.hero::before {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 107, 74, 0.4), transparent 70%);
+  top: -10%;
+  right: -10%;
+  animation-delay: -3s;
+}
+
+.hero::after {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.25), transparent 70%);
+  bottom: -5%;
+  left: -5%;
+  animation-delay: -7s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1000px;
+}
+
+/* SVG organic shape decorations */
+.hero-shape {
+  position: absolute;
+  z-index: 1;
+  opacity: 0.12;
+}
+
+.hero-shape-1 {
+  top: 8%;
+  left: 5%;
+  width: 200px;
+  animation: drift 20s ease-in-out infinite;
+}
+
+.hero-shape-2 {
+  bottom: 12%;
+  right: 8%;
+  width: 260px;
+  animation: drift 25s ease-in-out infinite reverse;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(20px, -30px) rotate(15deg); }
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(4rem, 12vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--soft-black);
+  margin-bottom: 1.5rem;
+}
+
+.hero-title .word {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.hero-title .word-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: revealWord 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-title .word:nth-child(2) .word-inner { animation-delay: 0.15s; }
+
+@keyframes revealWord {
+  to { transform: translateY(0); }
+}
+
+.hero-tagline {
+  font-family: var(--font-body);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 400;
+  color: var(--soft-black);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  margin-bottom: 2.5rem;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--soft-black);
+  background: transparent;
+  border: 2px solid var(--soft-black);
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-cta:hover {
+  background: var(--soft-black);
+  color: var(--sand);
+  transform: scale(1.05);
+}
+
+.hero-cta svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s;
+}
+
+.hero-cta:hover svg { transform: translateX(4px); }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll indicator */
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.5s forwards;
+}
+
+.hero-scroll .scroll-line {
+  width: 1px;
+  height: 40px;
+  background: var(--soft-black);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-scroll .scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--coral);
+  animation: scrollDown 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollDown {
+  0% { top: -100%; }
+  50% { top: 100%; }
+  100% { top: 100%; }
+}
+
+/* =========================================
+   SHARED SECTION STYLES
+   ========================================= */
+section {
+  padding: 6rem 2rem;
+}
+
+.section-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--coral);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Reveal animation classes */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* =========================================
+   SERVICES
+   ========================================= */
+.services {
+  background: var(--warm-white);
+  padding: 8rem 2rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.service-card {
+  border-radius: 20px;
+  padding: 2.5rem;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card:hover { transform: translateY(-6px); }
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transition: opacity 0.4s;
+}
+
+.service-card > * { position: relative; z-index: 1; }
+
+.service-card:nth-child(1) {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #3a2a20 100%);
+  color: var(--sand);
+}
+
+.service-card:nth-child(2) {
+  background: linear-gradient(135deg, #ff6b4a 0%, #ff8a6a 40%, #ffa07a 100%);
+  color: var(--soft-black);
+}
+
+.service-card:nth-child(3) {
+  background: linear-gradient(135deg, #f5f0e8 0%, #e8dcc8 50%, #d4c5a8 100%);
+  color: var(--soft-black);
+  grid-column: 1 / -1;
+}
+
+.service-card:nth-child(4) {
+  background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 40%, #7dd3fc 100%);
+  color: var(--soft-black);
+  grid-column: 1 / -1;
+}
+
+.service-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1.5rem;
+  opacity: 0.7;
+}
+
+.service-card h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.service-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.85;
+  max-width: 500px;
+}
+
+/* Font Design hero treatment */
+.font-hero {
+  min-height: 400px;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.font-specimen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+  margin-bottom: 1.5rem;
+}
+
+.font-specimen-char {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  opacity: 0.25;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.font-specimen-char:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.font-specimen-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0.5;
+  margin-top: 0.5rem;
+}
+
+/* Print card */
+.print-hero {
+  min-height: 300px;
+  position: relative;
+}
+
+.print-mockups {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.print-mockup {
+  width: 80px;
+  height: 110px;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.print-mockup:nth-child(1) {
+  background: linear-gradient(135deg, #1a1a1a, #333);
+  transform: rotate(-3deg);
+}
+
+.print-mockup:nth-child(2) {
+  background: linear-gradient(135deg, var(--coral), #ff8a6a);
+  transform: rotate(2deg);
+}
+
+.print-mockup:nth-child(3) {
+  background: linear-gradient(135deg, var(--blue), #38bdf8);
+  transform: rotate(-1deg);
+}
+
+.print-mockup::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card:nth-child(3),
+  .service-card:nth-child(4) {
+    grid-column: auto;
+  }
+}
+
+/* =========================================
+   WORK / PORTFOLIO
+   ========================================= */
+.work {
+  background: var(--soft-black);
+  color: var(--sand);
+  padding: 8rem 2rem;
+}
+
+.work .section-title { color: var(--sand); }
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+
+.work-item {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  cursor: pointer;
+  group: true;
+}
+
+.work-item-bg {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-item:hover .work-item-bg {
+  transform: scale(1.08);
+}
+
+.work-item:nth-child(1) .work-item-bg {
+  background: linear-gradient(135deg, #ff6b4a, #ffa07a, #fcd4c0);
+}
+.work-item:nth-child(2) .work-item-bg {
+  background: linear-gradient(135deg, #0ea5e9, #38bdf8, #a5d8ff);
+}
+.work-item:nth-child(3) .work-item-bg {
+  background: linear-gradient(135deg, #2d2d2d, #4a3f35, #6b5b4d);
+}
+.work-item:nth-child(4) .work-item-bg {
+  background: linear-gradient(135deg, #f5f0e8, #d4c5a8, #b8a88a);
+}
+.work-item:nth-child(5) .work-item-bg {
+  background: linear-gradient(135deg, #ff6b4a, #0ea5e9);
+}
+.work-item:nth-child(6) .work-item-bg {
+  background: linear-gradient(135deg, #1a1a1a, #ff6b4a, #ffa07a);
+}
+
+/* Large first item */
+.work-item:nth-child(1) {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+.work-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 26, 26, 0);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+  transition: background 0.4s;
+}
+
+.work-item:hover .work-item-overlay {
+  background: rgba(26, 26, 26, 0.55);
+}
+
+.work-item-info {
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-item:hover .work-item-info {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.work-item-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--coral);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.work-item-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  color: var(--sand);
+}
+
+.work-item:nth-child(1) .work-item-title {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+@media (max-width: 768px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-item:nth-child(1) {
+    grid-column: auto;
+    grid-row: auto;
+    aspect-ratio: 4/3;
+  }
+
+  .work-item-info {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .work-item-overlay {
+    background: linear-gradient(transparent 50%, rgba(26,26,26,0.5));
+  }
+}
+
+/* =========================================
+   ABOUT
+   ========================================= */
+.about {
+  background: var(--sand);
+  padding: 8rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-text h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+}
+
+.about-text h2 em {
+  font-style: normal;
+  color: var(--coral);
+}
+
+.about-text p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+  color: #4a4a4a;
+}
+
+.about-text p:last-of-type { margin-bottom: 0; }
+
+.about-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--coral);
+}
+
+.about-location svg { width: 18px; height: 18px; }
+
+.about-visual {
+  position: relative;
+  height: 500px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(
+    160deg,
+    #fcd4c0 0%,
+    #f8b89a 30%,
+    #ff6b4a 60%,
+    #0ea5e9 100%
+  );
+}
+
+.about-visual-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(4rem, 8vw, 7rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.15);
+  text-align: center;
+  padding: 2rem;
+}
+
+/* Parallax-like decorative elements */
+.about-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.about-shape-1 {
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 107, 74, 0.15);
+  top: -50px;
+  right: -100px;
+}
+
+.about-shape-2 {
+  width: 250px;
+  height: 250px;
+  background: rgba(14, 165, 233, 0.1);
+  bottom: -80px;
+  left: -60px;
+}
+
+@media (max-width: 768px) {
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .about-visual { height: 350px; }
+}
+
+/* =========================================
+   CONTACT
+   ========================================= */
+.contact {
+  background: linear-gradient(160deg, var(--warm-white), var(--sand));
+  padding: 8rem 2rem;
+}
+
+.contact-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact .section-title {
+  margin-bottom: 0.75rem;
+}
+
+.contact-subtitle {
+  font-size: 1.1rem;
+  color: #6a6a6a;
+  margin-bottom: 3rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  text-align: left;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6a6a6a;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 1rem 1.25rem;
+  border: 1.5px solid var(--warm-mid);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+  color: var(--soft-black);
+  transition: border-color 0.3s, box-shadow 0.3s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.1);
+}
+
+.form-group textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sand);
+  background: var(--soft-black);
+  border: none;
+  padding: 1.15rem 3rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  align-self: center;
+  margin-top: 0.5rem;
+}
+
+.form-submit:hover {
+  background: var(--coral);
+  transform: scale(1.04);
+}
+
+.form-submit svg { width: 18px; height: 18px; }
+
+.contact-based {
+  margin-top: 2.5rem;
+  font-size: 0.85rem;
+  color: #8a8a8a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+@media (max-width: 768px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.footer {
+  background: var(--soft-black);
+  color: var(--sand);
+  padding: 4rem 2rem 2.5rem;
+}
+
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+
+.footer-brand span { color: var(--coral); }
+
+.footer-domain {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: rgba(245, 240, 232, 0.4);
+  margin-top: 0.5rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.footer-links a {
+  font-size: 0.85rem;
+  transition: color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.footer-links a:hover { color: var(--coral); }
+
+.footer-links svg { width: 18px; height: 18px; }
+
+.footer-bottom {
+  max-width: 1280px;
+  margin: 3rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(245, 240, 232, 0.1);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: rgba(245, 240, 232, 0.35);
+}
+
+@media (max-width: 768px) {
+  .footer-inner { flex-direction: column; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; }
+}
+
+/* =========================================
+   PARALLAX SECTION OVERLAY
+   ========================================= */
+.parallax-band {
+  position: relative;
+  overflow: hidden;
+  padding: 6rem 2rem;
+  background: var(--soft-black);
+  color: var(--sand);
+}
+
+.parallax-band-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.parallax-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 6vw, 5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.parallax-text em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--coral), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.parallax-bg {
+  position: absolute;
+  inset: -50px;
+  background: linear-gradient(135deg, #1a1a1a, #2d2520, #1a1a1a);
+  z-index: 0;
+  will-change: transform;
+}
+</style>
+</head>
+<body>
+
+<!-- ======== NAV ======== -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">LA<span>.</span>Team</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services" onclick="closeNav()">Services</a></li>
+    <li><a href="#work" onclick="closeNav()">Work</a></li>
+    <li><a href="#about" onclick="closeNav()">About</a></li>
+    <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ======== HERO ======== -->
+<section class="hero" id="hero">
+  <!-- SVG organic shapes -->
+  <svg class="hero-shape hero-shape-1" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M150 20C180 50 200 100 170 150C140 200 60 200 30 160C0 120 10 50 60 20C110 -10 120 -10 150 20Z" fill="#1a1a1a"/>
+  </svg>
+  <svg class="hero-shape hero-shape-2" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 10C140 10 190 50 190 100C190 150 150 190 100 190C50 190 20 160 10 120C0 80 60 10 100 10Z" fill="#ff6b4a"/>
+  </svg>
+
+  <div class="hero-content">
+    <h1 class="hero-title">
+      <span class="word"><span class="word-inner">LA</span></span>
+      <span class="word"><span class="word-inner">Team</span></span>
+    </h1>
+    <p class="hero-tagline">Creative for the Silicon Beach scene</p>
+    <a href="#work" class="hero-cta">
+      See the Work
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ======== SERVICES ======== -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">Design that moves<br>the culture forward</h2>
+    </div>
+
+    <div class="services-grid">
+      <!-- Web Design -->
+      <div class="service-card reveal reveal-delay-1">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="8" width="40" height="28" rx="4"/><line x1="4" y1="16" x2="44" y2="16"/><circle cx="10" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
+        <h3>Web Design</h3>
+        <p>Immersive digital experiences for brands that refuse to blend in. From campaign microsites to full platforms.</p>
+      </div>
+
+      <!-- Graphic Design -->
+      <div class="service-card reveal reveal-delay-2">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 42L24 6l18 36H6z"/><circle cx="24" cy="30" r="4"/></svg>
+        <h3>Graphic Design</h3>
+        <p>Brand systems, campaign visuals, and creative direction with the energy of LA's entertainment and tech crossover.</p>
+      </div>
+
+      <!-- Font Design (hero treatment) -->
+      <div class="service-card font-hero reveal reveal-delay-3">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 40L24 8l16 32"/><line x1="14" y1="28" x2="34" y2="28"/></svg>
+        <h3>Font Design</h3>
+        <p>Custom typefaces that become the voice of your brand. Display, text, variable — built for every screen and surface.</p>
+        <div class="font-specimen">
+          <span class="font-specimen-char">A</span>
+          <span class="font-specimen-char">a</span>
+          <span class="font-specimen-char">G</span>
+          <span class="font-specimen-char">g</span>
+          <span class="font-specimen-char">R</span>
+          <span class="font-specimen-char">k</span>
+          <span class="font-specimen-char">&amp;</span>
+          <span class="font-specimen-char">0</span>
+          <span class="font-specimen-char">9</span>
+        </div>
+        <p class="font-specimen-label">Display / Text / Variable</p>
+      </div>
+
+      <!-- Print Design -->
+      <div class="service-card print-hero reveal reveal-delay-4">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="6" width="28" height="36" rx="2"/><line x1="12" y1="14" x2="28" y2="14"/><line x1="12" y1="20" x2="24" y2="20"/><rect x="20" y="24" width="22" height="18" rx="2"/></svg>
+        <h3>Print Design</h3>
+        <p>Merch, event collateral, packaging, posters — physical pieces that carry weight. LA's tech scene runs on events, and so do we.</p>
+        <div class="print-mockups">
+          <div class="print-mockup"></div>
+          <div class="print-mockup"></div>
+          <div class="print-mockup"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== PARALLAX BAND ======== -->
+<div class="parallax-band" id="parallaxBand">
+  <div class="parallax-bg" id="parallaxBg"></div>
+  <div class="parallax-band-inner">
+    <p class="parallax-text reveal">Where <em>entertainment</em><br>meets <em>technology</em></p>
+  </div>
+</div>
+
+<!-- ======== WORK ======== -->
+<section class="work" id="work">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Selected Work</p>
+      <h2 class="section-title">Case Studies</h2>
+    </div>
+
+    <div class="work-grid">
+      <div class="work-item reveal reveal-delay-1">
+        <div class="work-item-bg"></div>
+        <div class="work-item-overlay">
+          <div class="work-item-info">
+            <p class="work-item-label">Entertainment Tech</p>
+            <h3 class="work-item-title">Luminary Studios — Brand System</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-item reveal reveal-delay-2">
+        <div class="work-item-bg"></div>
+        <div class="work-item-overlay">
+          <div class="work-item-info">
+            <p class="work-item-label">Gaming</p>
+            <h3 class="work-item-title">Neon Arcade — Identity</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-item reveal reveal-delay-3">
+        <div class="work-item-bg"></div>
+        <div class="work-item-overlay">
+          <div class="work-item-info">
+            <p class="work-item-label">Creator Economy</p>
+            <h3 class="work-item-title">Swell — Platform Design</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-item reveal reveal-delay-2">
+        <div class="work-item-bg"></div>
+        <div class="work-item-overlay">
+          <div class="work-item-info">
+            <p class="work-item-label">DTC</p>
+            <h3 class="work-item-title">Sol Provisions — Packaging</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-item reveal reveal-delay-3">
+        <div class="work-item-bg"></div>
+        <div class="work-item-overlay">
+          <div class="work-item-info">
+            <p class="work-item-label">Aerospace</p>
+            <h3 class="work-item-title">Vantage Orbital — Web</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-item reveal reveal-delay-4">
+        <div class="work-item-bg"></div>
+        <div class="work-item-overlay">
+          <div class="work-item-info">
+            <p class="work-item-label">Entertainment Tech</p>
+            <h3 class="work-item-title">Echo Sync — Custom Type</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== ABOUT ======== -->
+<section class="about" id="about">
+  <div class="about-shape about-shape-1"></div>
+  <div class="about-shape about-shape-2"></div>
+
+  <div class="container about-inner">
+    <div class="about-text reveal">
+      <p class="section-label">About</p>
+      <h2>Design rooted in <em>LA's</em> creative energy</h2>
+      <p>LA Team is a design studio built at the intersection of entertainment and technology. We're the creatives who understand both sides because we've been on both sides — from production studios in Culver City to startups on the Westside.</p>
+      <p>Our work lives where culture gets made: the streaming platforms, the gaming studios, the creator-economy brands, and the aerospace ventures that only exist in this city. We bring the visual ambition of entertainment to the pace of Silicon Beach.</p>
+      <p>We don't do safe. We do work that earns its place in the feed, on the billboard, and in the culture.</p>
+      <div class="about-location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Based in Culver City, Los Angeles
+      </div>
+    </div>
+
+    <div class="about-visual reveal reveal-delay-2" id="aboutVisual">
+      <div class="about-visual-text">
+        <span>LA</span>
+        <span>TM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== CONTACT ======== -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <p class="section-label">Get in Touch</p>
+      <h2 class="section-title">Let's create<br>something together</h2>
+      <p class="contact-subtitle">Tell us about your project and we'll get back to you within 24 hours.</p>
+    </div>
+
+    <form class="contact-form reveal reveal-delay-1" onsubmit="event.preventDefault();">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label for="company">Company</label>
+          <input type="text" id="company" name="company" placeholder="Your company">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@company.com" required>
+      </div>
+      <div class="form-group">
+        <label for="project">Tell us about your project</label>
+        <textarea id="project" name="project" placeholder="What are you working on? What's the timeline? What does success look like?"></textarea>
+      </div>
+      <button type="submit" class="form-submit">
+        Send Message
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </form>
+
+    <p class="contact-based reveal reveal-delay-2">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Based in Los Angeles, California
+    </p>
+  </div>
+</section>
+
+<!-- ======== FOOTER ======== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">LA<span>.</span>Team</div>
+      <p class="footer-domain">lateam.design</p>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:hello@lateam.design">hello@lateam.design</a>
+      <a href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="#" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 LA Team Design. All rights reserved.</span>
+    <span>Los Angeles, CA</span>
+  </div>
+</footer>
+
+<!-- ======== JAVASCRIPT ======== -->
+<script>
+(function() {
+  'use strict';
+
+  /* ---- NAV SCROLL STATE ---- */
+  const nav = document.getElementById('nav');
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  window.addEventListener('scroll', function() {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  navToggle.addEventListener('click', function() {
+    navToggle.classList.toggle('active');
+    navLinks.classList.toggle('open');
+  });
+
+  window.closeNav = function() {
+    navToggle.classList.remove('active');
+    navLinks.classList.remove('open');
+  };
+
+  /* ---- SCROLL-TRIGGERED REVEALS ---- */
+  const reveals = document.querySelectorAll('.reveal');
+
+  const revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: '0px 0px -60px 0px'
+  });
+
+  reveals.forEach(function(el) { revealObserver.observe(el); });
+
+  /* ---- PARALLAX-LIKE SCROLL ON BAND ---- */
+  const parallaxBg = document.getElementById('parallaxBg');
+  const parallaxBand = document.getElementById('parallaxBand');
+
+  function updateParallax() {
+    if (!parallaxBg || !parallaxBand) return;
+    const rect = parallaxBand.getBoundingClientRect();
+    const windowH = window.innerHeight;
+    // Only animate when in view
+    if (rect.bottom > 0 && rect.top < windowH) {
+      const progress = (windowH - rect.top) / (windowH + rect.height);
+      const offset = (progress - 0.5) * 80;
+      parallaxBg.style.transform = 'translateY(' + offset + 'px)';
+    }
+  }
+
+  window.addEventListener('scroll', updateParallax, { passive: true });
+  updateParallax();
+
+  /* ---- ABOUT VISUAL PARALLAX ---- */
+  const aboutVisual = document.getElementById('aboutVisual');
+
+  function updateAboutParallax() {
+    if (!aboutVisual) return;
+    const rect = aboutVisual.getBoundingClientRect();
+    const windowH = window.innerHeight;
+    if (rect.bottom > 0 && rect.top < windowH) {
+      const progress = (windowH - rect.top) / (windowH + rect.height);
+      const offset = (progress - 0.5) * 40;
+      aboutVisual.style.transform = 'translateY(' + offset + 'px)';
+    }
+  }
+
+  window.addEventListener('scroll', updateAboutParallax, { passive: true });
+
+  /* ---- SPLIT TEXT ANIMATION FOR SECTION TITLES (on reveal) ---- */
+  const sectionTitles = document.querySelectorAll('.section-title');
+
+  sectionTitles.forEach(function(title) {
+    const html = title.innerHTML;
+    // Wrap each word in a span for stagger animation
+    const words = html.split(/(\s+|<br\s*\/?>)/);
+    let result = '';
+    let wordIndex = 0;
+    words.forEach(function(word) {
+      if (word.match(/^\s+$/) || word.match(/<br\s*\/?>/)) {
+        result += word;
+      } else if (word.length > 0) {
+        result += '<span class="st-word" style="display:inline-block;transition-delay:' + (wordIndex * 0.06) + 's">' + word + '</span>';
+        wordIndex++;
+      }
+    });
+    title.innerHTML = result;
+    title.style.overflow = 'hidden';
+  });
+
+  /* ---- FONT SPECIMEN INTERACTIVITY ---- */
+  const specChars = document.querySelectorAll('.font-specimen-char');
+  specChars.forEach(function(ch) {
+    ch.addEventListener('mouseenter', function() {
+      ch.style.color = '#ff6b4a';
+    });
+    ch.addEventListener('mouseleave', function() {
+      ch.style.color = '';
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
